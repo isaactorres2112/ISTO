@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T18:21:47.120Z",
+  "updatedAt": "2026-11-30T22:58:10.515Z",
   "weeks": [
     {
       "label": "S1",
@@ -67,22 +67,43 @@
     {
       "label": "S4",
       "start": "2026-11-23",
-      "daysElapsed": 6,
+      "daysElapsed": 7,
       "values": {
-        "Yo": 64,
-        "Pareja": 68,
-        "Trabajo": 64,
+        "Yo": 63,
+        "Pareja": 63,
+        "Trabajo": 65,
         "Familia": 64,
         "Amigos": null,
-        "Promedio general": 63
+        "Promedio general": 62
       },
       "counts": {
-        "Yo": 4,
-        "Pareja": 2,
+        "Yo": 6,
+        "Pareja": 3,
         "Familia": 1,
         "Amigos": 0,
-        "Trabajo": 4,
-        "Promedio general": 6
+        "Trabajo": 5,
+        "Promedio general": 7
+      }
+    },
+    {
+      "label": "S5",
+      "start": "2026-11-30",
+      "daysElapsed": 0,
+      "values": {
+        "Yo": null,
+        "Pareja": null,
+        "Familia": null,
+        "Amigos": null,
+        "Trabajo": null,
+        "Promedio general": null
+      },
+      "counts": {
+        "Yo": 0,
+        "Pareja": 0,
+        "Familia": 0,
+        "Amigos": 0,
+        "Trabajo": 0,
+        "Promedio general": 0
       }
     }
   ]
