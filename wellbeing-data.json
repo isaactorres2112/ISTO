@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T12:06:02.914Z",
+  "updatedAt": "2026-12-04T18:29:47.663Z",
   "weeks": [
     {
       "label": "S1",
@@ -88,22 +88,22 @@
     {
       "label": "S5",
       "start": "2026-11-30",
-      "daysElapsed": 3,
+      "daysElapsed": 4,
       "values": {
-        "Yo": 62,
-        "Pareja": 62,
+        "Yo": 69,
+        "Pareja": 69,
+        "Trabajo": 69,
         "Familia": 62,
-        "Trabajo": 62,
         "Amigos": null,
-        "Promedio general": 61
+        "Promedio general": 69
       },
       "counts": {
-        "Yo": 2,
-        "Pareja": 2,
+        "Yo": 4,
+        "Pareja": 4,
         "Familia": 2,
         "Amigos": 0,
-        "Trabajo": 2,
-        "Promedio general": 3
+        "Trabajo": 4,
+        "Promedio general": 4
       }
     }
   ]
