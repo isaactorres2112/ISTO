@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T01:38:14.391Z",
+  "updatedAt": "2026-12-14T01:25:41.224Z",
   "weeks": [
     {
       "label": "S1",
@@ -94,19 +94,19 @@
     {
       "label": "S6",
       "start": "2026-12-07",
-      "daysElapsed": 5,
+      "daysElapsed": 6,
       "values": {
-        "Dormir": 40,
-        "Salud": 60,
+        "Dormir": 33,
+        "Salud": 50,
         "Ejercicio": 0,
         "Orar": 0,
-        "Ahorrar": 60,
+        "Ahorrar": 50,
         "Leer": 0,
         "Agua": 0,
         "Uñas": 100,
-        "Tocarse": 60,
+        "Tocarse": 67,
         "Bienestar": 100,
-        "Promedio general": 42
+        "Promedio general": 40
       }
     }
   ]
