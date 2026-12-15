@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T01:25:41.224Z",
+  "updatedAt": "2026-12-15T07:08:55.687Z",
   "weeks": [
     {
       "label": "S1",
@@ -94,19 +94,37 @@
     {
       "label": "S6",
       "start": "2026-12-07",
-      "daysElapsed": 6,
+      "daysElapsed": 7,
       "values": {
-        "Dormir": 33,
-        "Salud": 50,
+        "Dormir": 29,
+        "Salud": 43,
         "Ejercicio": 0,
         "Orar": 0,
-        "Ahorrar": 50,
+        "Ahorrar": 43,
         "Leer": 0,
         "Agua": 0,
         "Uñas": 100,
-        "Tocarse": 67,
+        "Tocarse": 71,
         "Bienestar": 100,
-        "Promedio general": 40
+        "Promedio general": 39
+      }
+    },
+    {
+      "label": "S7",
+      "start": "2026-12-14",
+      "daysElapsed": 1,
+      "values": {
+        "Dormir": 0,
+        "Salud": 0,
+        "Ejercicio": 0,
+        "Orar": 0,
+        "Ahorrar": 0,
+        "Leer": 0,
+        "Agua": 0,
+        "Uñas": 100,
+        "Tocarse": 100,
+        "Bienestar": 100,
+        "Promedio general": 30
       }
     }
   ]
