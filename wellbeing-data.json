@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T15:58:18.808Z",
+  "updatedAt": "2026-12-19T15:14:18.491Z",
   "weeks": [
     {
       "label": "S1",
@@ -130,7 +130,7 @@
     {
       "label": "S7",
       "start": "2026-12-14",
-      "daysElapsed": 4,
+      "daysElapsed": 5,
       "values": {
         "Yo": null,
         "Pareja": null,
@@ -145,7 +145,7 @@
         "Familia": 0,
         "Amigos": 0,
         "Trabajo": 0,
-        "Promedio general": 4
+        "Promedio general": 5
       }
     }
   ]
