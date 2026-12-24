@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T16:55:17.349Z",
+  "updatedAt": "2026-12-24T16:54:03.066Z",
   "weeks": [
     {
       "label": "S1",
@@ -130,7 +130,7 @@
     {
       "label": "S8",
       "start": "2026-12-21",
-      "daysElapsed": 2,
+      "daysElapsed": 3,
       "values": {
         "Dormir": 0,
         "Salud": 0,
