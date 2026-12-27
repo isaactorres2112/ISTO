@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ISTO · Fecha y días transcurridos</title>
+  <title>ISTO · Fecha y Pomodoro</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -34,12 +34,12 @@
     }
     .top {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1.65fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.65fr);
       align-items: center;
       gap: 0;
     }
-    .date-panel, .countdown, .stoic { min-width: 0; padding: 8px 16px; }
-    .countdown, .stoic { border-left: 1px solid var(--line); }
+    .date-panel, .pomodoro, .stoic { min-width: 0; padding: 8px 16px; }
+    .pomodoro, .stoic { border-left: 1px solid var(--line); }
     .weekday {
       margin: 0 0 7px;
       font-size: clamp(12px, 2vw, 15px);
@@ -65,15 +65,16 @@
       letter-spacing: .16em;
       color: var(--muted);
     }
-    .countdown { margin: 0; }
-    .countdown-number {
+    .pomodoro { margin: 0; }
+    .pomodoro-number {
       margin: 0;
-      font-size: clamp(34px, 4.3vw, 44px);
+      font-size: clamp(30px, 4vw, 44px);
+      font-variant-numeric: tabular-nums;
       line-height: 1;
       font-weight: 720;
       letter-spacing: -0.035em;
     }
-    .countdown-label {
+    .pomodoro-label {
       margin: 7px 0 0;
       font-size: clamp(10px, 1.8vw, 13px);
       font-weight: 600;
@@ -81,6 +82,21 @@
       color: var(--muted);
       text-transform: uppercase;
     }
+    .pomodoro-modes, .pomodoro-actions {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 7px;
+    }
+    .pomodoro button {
+      font: inherit; font-size: 11px; line-height: 1.2; color: var(--text);
+      padding: 5px 8px; border: 1px solid var(--line); border-radius: 5px;
+      background: transparent; cursor: pointer;
+    }
+    .pomodoro button:hover, .pomodoro button:focus-visible { border-color: var(--muted); }
+    .pomodoro button[aria-pressed="true"] { border-color: var(--muted); font-weight: 700; }
+    .pomodoro button:disabled { opacity: .42; cursor: default; }
+    .pomodoro .primary { background: var(--text); color: var(--bg-button); font-weight: 650; }
+    :root { --bg-button: #fff; }
+    @media (prefers-color-scheme: dark) { :root { --bg-button: #272724; } }
+    .pomodoro-status { font-size: 10px; color: var(--muted); margin: 6px 0 0; min-height: 1.2em; }
     .stoic { margin: 0; }
     .quote {
       margin: 0 auto;
@@ -100,26 +116,36 @@
     @media (max-width: 620px) {
       .widget { padding: 10px 8px; }
       .top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-      .date-panel, .countdown, .stoic { padding: 8px; }
+      .date-panel, .pomodoro, .stoic { padding: 8px; }
       .stoic { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); padding-top: 12px; }
       .weekday { letter-spacing: .1em; }
       .quote { font-size: clamp(17px, 4vw, 21px); }
       .author { font-size: 12px; }
-      .countdown-label { letter-spacing: .05em; }
+      .pomodoro-label { letter-spacing: .05em; }
     }
   </style>
 </head>
 <body>
-  <main class="widget" aria-label="Fecha de hoy y días transcurridos desde el 2 de noviembre de 2026">
+  <main class="widget" aria-label="Fecha de hoy, Pomodoro y frase estoica">
     <div class="top">
       <div class="date-panel">
         <p class="weekday" id="weekday"></p>
         <h1 class="date" id="date"></h1>
         <span class="year" id="year"></span>
       </div>
-      <section class="countdown" aria-label="Días transcurridos desde el 2 de noviembre de 2026">
-        <p class="countdown-number" id="daysLeft"></p>
-        <p class="countdown-label" id="countdownLabel">días desde el 2 de noviembre de 2026</p>
+      <section class="pomodoro" aria-label="Temporizador Pomodoro">
+        <p class="pomodoro-label">POMODORO</p>
+        <p class="pomodoro-number" id="timer" role="timer" aria-label="Tiempo restante">25:00</p>
+        <div class="pomodoro-modes" role="group" aria-label="Tipo de sesión">
+          <button type="button" data-mode="focus" aria-pressed="true">25 min</button>
+          <button type="button" data-mode="short" aria-pressed="false">5 min</button>
+          <button type="button" data-mode="long" aria-pressed="false">15 min</button>
+        </div>
+        <div class="pomodoro-actions">
+          <button type="button" class="primary" id="startPause">Iniciar</button>
+          <button type="button" id="reset">Reiniciar</button>
+        </div>
+        <p class="pomodoro-status" id="timerStatus" role="status" aria-live="polite">Concentración</p>
       </section>
       <section class="stoic" aria-label="Frase estoica del día">
         <p class="quote" id="quote"></p>
@@ -132,8 +158,6 @@
     const weekday = document.getElementById('weekday');
     const date = document.getElementById('date');
     const year = document.getElementById('year');
-    const daysLeft = document.getElementById('daysLeft');
-    const countdownLabel = document.getElementById('countdownLabel');
     const quote = document.getElementById('quote');
     const author = document.getElementById('author');
 
@@ -157,26 +181,101 @@
       date.textContent = `${day} DE ${month.toLocaleUpperCase('es-MX')}`;
       year.textContent = String(now.getFullYear());
 
-      const todayUTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-      const startUTC = Date.UTC(2026, 10, 2);
-      const elapsed = Math.max(0, Math.floor((todayUTC - startUTC) / 86400000) + 1);
-
-      daysLeft.textContent = elapsed;
-      countdownLabel.textContent = elapsed === 1
-        ? 'día desde el 2 de noviembre de 2026'
-        : 'días desde el 2 de noviembre de 2026';
-
       const startOfYear = new Date(now.getFullYear(), 0, 0);
       const dayOfYear = Math.floor((now - startOfYear) / 86400000);
       const dailyQuote = stoicQuotes[dayOfYear % stoicQuotes.length];
       quote.textContent = `“${dailyQuote[0]}”`;
       author.textContent = `— ${dailyQuote[1]}`;
 
-      document.title = `${dayName} ${day} de ${month} · ${elapsed} días transcurridos`;
+      document.title = `${dayName} ${day} de ${month} · ISTO Pomodoro`;
     }
 
+    // Pomodoro: the deadline, not the interval, determines the remaining time.
+    const MODES = { focus: { seconds: 1500, label: 'Concentración' }, short: { seconds: 300, label: 'Descanso corto' }, long: { seconds: 900, label: 'Descanso largo' } };
+    const KEY = 'isto-notion-pomodoro-v1';
+    const timer = document.getElementById('timer');
+    const startPause = document.getElementById('startPause');
+    const reset = document.getElementById('reset');
+    const status = document.getElementById('timerStatus');
+    const modeButtons = [...document.querySelectorAll('[data-mode]')];
+    const initial = { mode: 'focus', remaining: MODES.focus.seconds, deadline: null, completed: 0, finished: false };
+    let state = { ...initial };
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (saved && Object.hasOwn(MODES, saved.mode) && Number.isFinite(saved.remaining) &&
+          saved.remaining >= 0 && saved.remaining <= MODES[saved.mode].seconds &&
+          (saved.deadline === null || Number.isFinite(saved.deadline)) &&
+          Number.isInteger(saved.completed) && saved.completed >= 0 && typeof saved.finished === 'boolean') {
+        state = saved;
+      }
+    } catch (_) { /* Notion may restrict storage in an embedded frame. */ }
+
+    function persist() {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
+    }
+    function getRemaining(now = Date.now()) {
+      return state.deadline === null ? state.remaining : Math.max(0, Math.ceil((state.deadline - now) / 1000));
+    }
+    function nextMode() {
+      if (state.mode !== 'focus') return 'focus';
+      return state.completed % 4 === 0 ? 'long' : 'short';
+    }
+    function finishIfDue() {
+      if (state.deadline !== null && getRemaining() === 0) {
+        state.deadline = null;
+        state.remaining = 0;
+        state.finished = true;
+        if (state.mode === 'focus') state.completed++;
+        persist();
+      }
+    }
+    function updateTimer() {
+      finishIfDue();
+      const seconds = getRemaining();
+      timer.textContent = String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
+      const running = state.deadline !== null;
+      startPause.textContent = running ? 'Pausar' : state.finished ? 'Siguiente' :
+        seconds < MODES[state.mode].seconds ? 'Continuar' : 'Iniciar';
+      const label = state.finished ? (state.mode === 'focus' ? '¡Sesión completada! ' + MODES[nextMode()].label : '¡Descanso terminado!') :
+        MODES[state.mode].label + (state.completed ? ' · ' + state.completed + (state.completed === 1 ? ' sesión' : ' sesiones') : '');
+      if (status.textContent !== label) status.textContent = label;
+      modeButtons.forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.mode === state.mode));
+        button.disabled = running;
+      });
+      reset.disabled = !running && !state.finished && seconds === MODES[state.mode].seconds;
+    }
+    function selectMode(mode) {
+      state.mode = mode;
+      state.remaining = MODES[mode].seconds;
+      state.deadline = null;
+      state.finished = false;
+      persist();
+      updateTimer();
+    }
+    startPause.addEventListener('click', () => {
+      finishIfDue();
+      if (state.finished) {
+        selectMode(nextMode());
+        return;
+      }
+      if (state.deadline !== null) {
+        state.remaining = getRemaining();
+        state.deadline = null;
+      } else {
+        state.deadline = Date.now() + state.remaining * 1000;
+      }
+      persist();
+      updateTimer();
+    });
+    reset.addEventListener('click', () => selectMode(state.mode));
+    modeButtons.forEach(button => button.addEventListener('click', () => selectMode(button.dataset.mode)));
+
     renderWidget();
+    updateTimer();
     setInterval(renderWidget, 60 * 1000);
+    setInterval(updateTimer, 250);
+    document.addEventListener('visibilitychange', updateTimer);
   </script>
 </body>
 </html>
