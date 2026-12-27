@@ -10,7 +10,6 @@
       --text: #37352f;
       --muted: #787774;
       --line: rgba(55,53,47,.12);
-      --border: #a8a8a8;
       --bg: transparent;
     }
     @media (prefers-color-scheme: dark) {
@@ -18,7 +17,6 @@
         --text: #f1f1ef;
         --muted: #a9a9a6;
         --line: rgba(255,255,255,.12);
-        --border: #777777;
       }
     }
     * { box-sizing: border-box; }
@@ -34,8 +32,6 @@
       min-height: 100%;
       max-width: none;
       padding: clamp(8px, 1.4vw, 16px);
-      border: 1.5px solid var(--border);
-      border-radius: 9px;
       display: flex;
       flex-direction: column;
       justify-content: center;
